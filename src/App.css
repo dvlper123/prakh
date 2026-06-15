@@ -1,0 +1,1144 @@
+:root{
+  --primary:#0a2a88;
+  --secondary:#59cde9;
+  --light:#f5f9ff;
+  --dark:#1a1a1a;
+}
+.bg-primary {
+    background-color: rgb(2 21 75 / 96%) !important;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Segoe UI',sans-serif;
+  overflow-x:hidden;
+  background:#fff;
+}
+
+/* ==========================
+   ANIMATIONS
+========================== */
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(50px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes zoomIn{
+  from{
+    opacity:0;
+    transform:scale(.8);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(0px);
+  }
+  50%{
+    transform:translateY(-10px);
+  }
+  100%{
+    transform:translateY(0px);
+  }
+}
+
+@keyframes pulseGlow{
+  0%{
+    box-shadow:0 0 0 rgba(89,205,233,.4);
+  }
+  50%{
+    box-shadow:0 0 30px rgba(89,205,233,.8);
+  }
+  100%{
+    box-shadow:0 0 0 rgba(89,205,233,.4);
+  }
+}
+
+/* ==========================
+   PREMIUM NAVBAR
+========================== */
+
+.navbar-custom{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:9999;
+
+  background:transparent;
+
+  transition:.4s ease;
+  padding:18px 0;
+}
+
+.navbar-scrolled{
+  background:rgb(2 21 75 / 96%);
+  backdrop-filter:blur(10px);
+  box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+.navbar-custom .container{
+    max-width: 1400px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 40px;
+}
+
+
+.logo{
+  text-decoration:none;
+  font-size:32px;
+  font-weight:800;
+  color:#fff;
+}
+
+.logo span{
+  color:#59cde9;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:30px;
+  list-style:none;
+  margin:0;
+}
+
+.nav-links li a{
+  text-decoration:none;
+  color:white;
+  font-weight:600;
+  position:relative;
+  transition:.3s;
+}
+
+.nav-links li a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-8px;
+  width:0;
+  height:3px;
+  background:#59cde9;
+  border-radius:10px;
+  transition:.3s;
+}
+
+.nav-links li a:hover::after,
+.nav-links li a.active::after{
+  width:100%;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active{
+  color:#59cde9;
+}
+
+.book-btn{
+  text-decoration:none;
+  color:#0a2a88;
+  background:#59cde9;
+  padding:12px 28px;
+  border-radius:50px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.book-btn:hover{
+  transform:translateY(-3px);
+  background:white;
+  color:#0a2a88;
+}
+
+.book-btn-mobile{
+  display:none;
+}
+
+.menu-toggle{
+  display:none;
+  background:none;
+  border:none;
+  color:white;
+  font-size:28px;
+}
+
+/* ==========================
+   MOBILE NAVBAR
+========================== */
+
+@media(max-width:991px){
+
+  .menu-toggle{
+    display:block;
+  }
+
+  .book-btn{
+    display:none;
+  }
+
+  .nav-links{
+    position:absolute;
+    top:80px;
+    left:0;
+
+    width:100%;
+
+    background:white;
+
+    flex-direction:column;
+    gap:0;
+
+    display:none;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.15);
+  }
+
+  .nav-links.active{
+    display:flex;
+  }
+
+  .nav-links li{
+    width:100%;
+  }
+
+  .nav-links li a{
+    display:block;
+    color:#0a2a88;
+    padding:18px;
+    text-align:center;
+  }
+
+  .book-btn-mobile{
+    display:inline-block !important;
+
+    background:#0a2a88;
+    color:white !important;
+
+    margin:15px;
+    border-radius:50px;
+  }
+}
+/* ==========================
+   HERO SECTION
+========================== */
+
+.hero{
+  height:100vh;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(rgb(0 0 0 / 82%), rgb(5 37 132 / 72%));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+
+  color:white;
+}
+
+.hero-overlay h1{
+  font-size:2.5rem;
+  font-weight:800;
+  animation:fadeUp 1s ease;
+}
+
+.hero-overlay p{
+  font-size:1.2rem;
+  margin:25px 0;
+  animation:fadeUp 1.3s ease;
+}
+
+.hero-buttons{
+  animation:fadeUp 1.6s ease;
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+.btn-get-started{
+  background:
+  linear-gradient(
+  135deg,
+  #59cde9,
+  #87e4fa
+  );
+
+  color:var(--primary);
+  font-weight:700;
+
+  padding:14px 35px;
+
+  border:none;
+  border-radius:50px;
+
+  margin-right:12px;
+
+  transition:.4s;
+
+  animation:pulseGlow 3s infinite;
+}
+
+.btn-get-started:hover{
+  transform:translateY(-4px);
+  color:var(--primary);
+}
+
+.btn-primary{
+  background:
+  linear-gradient(
+  135deg,
+  #0a2a88,
+  #123db8
+  ) !important;
+
+  border:none !important;
+
+  border-radius:50px !important;
+
+  padding:12px 30px !important;
+
+  transition:.4s !important;
+}
+
+.socialbutton{
+    border: none !important;
+    border-radius: 50px !important;
+    padding: 12px 30px !important;
+    transition: .4s !important;
+}
+
+.btn-primary:hover{
+  transform:translateY(-4px);
+}
+
+.btn-outline-light{
+  border-radius:50px !important;
+  padding:12px 30px !important;
+}
+
+/* ==========================
+   SECTION COMMON
+========================== */
+
+.about-section,
+.offer-section,
+.career-library,
+.review-section{
+  padding:110px 0;
+}
+
+.section-heading{
+  text-align:center;
+  margin-bottom:70px;
+}
+
+.section-heading h2{
+  color:var(--primary);
+  font-size:2.5rem;
+  font-weight:800;
+}
+
+.section-heading p{
+  color:#666;
+}
+
+/* ==========================
+   ABOUT
+========================== */
+
+.about-section img{
+  border-radius:20px;
+  animation:float 4s infinite;
+}
+
+.about-section h2{
+  color:var(--primary);
+  margin-bottom:20px;
+  font-weight:800;
+}
+
+.about-section p{
+  color:#555;
+  line-height:1.9;
+}
+
+/* ==========================
+   OFFER CARDS
+========================== */
+
+.offer-section{
+  background:var(--light);
+}
+
+.offer-card{
+  background:white;
+  padding:40px;
+
+  text-align:center;
+
+  border-radius:20px;
+
+  transition:.4s;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,.08);
+
+  height:100%;
+}
+
+.offer-card:hover{
+  transform:
+  translateY(-15px);
+
+  box-shadow:
+  0 20px 40px rgba(0,0,0,.15);
+}
+
+.offer-icon{
+  font-size:60px;
+  margin-bottom:20px;
+}
+
+.offer-card h4{
+  color:var(--primary);
+  font-weight:700;
+}
+
+/* ==========================
+   STATS
+========================== */
+
+.stats-section{
+  background:
+  linear-gradient(
+  135deg,
+  #0a2a88,
+  #123db8
+  );
+
+  color:white;
+  padding:90px 0;
+}
+
+.stats-section h2{
+  font-size:3rem;
+  font-weight:800;
+}
+
+.stats-section p{
+  font-size:1.1rem;
+}
+
+/* ==========================
+   CAREER CARDS
+========================== */
+
+.career-card{
+  background:white;
+
+  border-radius:20px;
+
+  overflow:hidden;
+
+  transition:.4s;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,.08);
+
+  height:100%;
+}
+
+.career-card:hover{
+  transform:
+  translateY(-12px) scale(1.03);
+}
+
+.career-card img{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+}
+
+.career-card h5{
+  padding:20px;
+  text-align:center;
+  color:var(--primary);
+  font-weight:700;
+}
+
+/* ==========================
+   REVIEWS
+========================== */
+
+.review-section{
+  background:var(--light);
+}
+
+.review-card{
+  background:white;
+
+  padding:35px;
+
+  border-radius:20px;
+
+  transition:.4s;
+
+  box-shadow:
+  0 10px 25px rgba(0,0,0,.08);
+}
+
+.review-card:hover{
+  transform:translateY(-10px);
+}
+
+.review-card strong{
+  color:var(--primary);
+}
+
+/* ==========================
+   CTA SECTION
+========================== */
+
+.cta-section{
+  padding:120px 0;
+
+  text-align:center;
+
+  background:
+  linear-gradient(
+  135deg,
+  #0a2a88,
+  #59cde9
+  );
+
+  color:white;
+}
+
+.cta-section h2{
+  font-size:3rem;
+  font-weight:800;
+}
+
+.cta-section p{
+  margin:20px 0;
+  font-size:1.2rem;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+footer{
+  background:#04144d;
+  color:white;
+}
+
+footer a{
+  color:#59cde9;
+  text-decoration:none;
+}
+
+/* ==========================
+   WHATSAPP BUTTON
+========================== */
+
+.whatsapp-btn{
+  position:fixed;
+  right:25px;
+  bottom:25px;
+
+  width:65px;
+  height:65px;
+
+  border-radius:50%;
+
+  background:#25d366;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  color:white;
+
+  font-size:34px;
+
+  z-index:9999;
+
+  animation:pulseGlow 2s infinite;
+}
+
+/* ==========================
+   MOBILE MENU
+========================== */
+
+@media(max-width:992px){
+
+  .menu-btn{
+    display:block;
+  }
+
+  .nav-links{
+    position:absolute;
+
+    top:80px;
+    left:0;
+
+    width:100%;
+
+    background:#0a2a88;
+
+    flex-direction:column;
+
+    text-align:center;
+
+    padding:25px 0;
+
+    display:none;
+  }
+
+  .nav-links.active{
+    display:flex;
+  }
+
+  
+
+ 
+
+  .about-section,
+  .offer-section,
+  .career-library,
+  .review-section{
+    padding:70px 0;
+  }
+
+  .section-heading h2{
+    font-size:2rem;
+  }
+
+  .cta-section h2{
+    font-size:2rem;
+  }
+}
+
+@media(max-width:991px){
+
+  .menu-toggle{
+    display:block;
+    z-index:10001;
+  }
+
+  .book-btn{
+    display:none;
+  }
+
+  .nav-links{
+    position:fixed;
+    top:80px;
+    left:0;
+
+    width:100%;
+    height:calc(100vh - 80px);
+
+    background:#0a2a88;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    padding-top:30px;
+
+    gap:0;
+
+    transform:translateX(-100%);
+    transition:.4s ease;
+
+    overflow-y:auto;
+  }
+
+  .nav-links.active{
+    transform:translateX(0);
+  }
+
+  .nav-links li{
+    width:100%;
+    text-align:center;
+    list-style:none;
+  }
+
+  .nav-links li a{
+    display:block;
+    width:100%;
+    padding:18px 20px;
+    color:white;
+    font-size:18px;
+    border-bottom:1px solid rgba(255,255,255,.15);
+  }
+
+  .book-btn-mobile{
+    display:block !important;
+    margin:20px auto;
+    width:220px;
+    text-align:center;
+    background:#59cde9;
+    color:#010a25 !important;
+    border-radius:50px;
+    font-weight:700;
+  }
+}
+
+.page-banner{
+   
+
+    min-height:420px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+
+    color:white;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.offer-card{
+    position:relative;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:24px;
+
+    text-align:center;
+
+    overflow:hidden;
+
+    z-index:1;
+
+    height:100%;
+
+    transition:.4s ease;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.08);
+}
+
+.offer-card::before{
+    content:'';
+
+    position:absolute;
+
+    inset:-2px;
+
+    border-radius:24px;
+
+    background:linear-gradient(
+        90deg,
+        #59cde9,
+        #0a2a88,
+        #59cde9,
+        #0a2a88
+    );
+
+    background-size:300% 300%;
+
+    animation:borderRotate 2s linear infinite;
+
+    z-index:-2;
+}
+
+.offer-card::after{
+    content:'';
+
+    position:absolute;
+
+    inset:3px;
+
+    background:white;
+
+    border-radius:22px;
+
+    z-index:-1;
+}
+
+.offer-card:hover{
+    transform:translateY(-12px);
+    box-shadow:
+    0 20px 40px rgba(10,42,136,.2);
+}
+
+@keyframes borderRotate{
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+.offer-card:hover::before{
+    filter:
+    drop-shadow(0 0 15px #59cde9)
+    drop-shadow(0 0 25px #59cde9);
+}
+.offer-icon{
+    font-size:60px;
+    margin-bottom:20px;
+
+    animation:floatIcon 3s ease-in-out infinite;
+}
+
+@keyframes floatIcon{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+
+.hero{
+    position:relative;
+    height:100vh;
+    overflow:hidden;
+}
+
+.hero-video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+
+
+.hero-badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    border-radius:50px;
+
+    padding:10px 20px;
+
+    font-size:14px;
+    font-weight:600;
+
+    margin-bottom:20px;
+
+    max-width:fit-content;
+}
+
+/* ==========================
+   MOBILE HERO (320px-425px)
+========================== */
+
+@media screen and (max-width:425px){
+
+.hero{
+    height:100vh;
+    min-height:750px;
+}
+
+.hero-overlay{
+    padding:110px 20px 40px;
+}
+
+.hero-overlay .container{
+    width:100%;
+    padding:0;
+}
+
+/* Badge */
+
+.hero-badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:11px;
+
+    padding:8px 14px;
+
+    border-radius:30px;
+
+    margin-bottom:25px;
+
+    max-width:280px;
+
+    line-height:1.4;
+}
+
+/* Main Heading */
+
+.hero-title{
+    font-weight:900;
+    margin-bottom:10px;
+}
+
+/* Typing Text */
+
+.career-typing{
+    height:50px;
+    margin-bottom:20px;
+}
+
+.career-typing span{
+    font-size:2.1rem;
+    font-weight:900;
+}
+
+.career-typing span::after{
+    height:85%;
+}
+
+/* Description */
+
+.hero-subtitle{
+    font-size:1rem;
+
+    line-height:1.8;
+
+    padding:0 5px;
+
+    margin-bottom:35px;
+}
+
+/* Buttons */
+
+.hero-buttons{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    gap:15px;
+
+    width:100%;
+}
+
+.btn-get-started,
+.btn-explore{
+
+    width:100%;
+
+    max-width:300px;
+
+    padding:16px 20px;
+
+    font-size:16px;
+
+    text-align:center;
+
+    border-radius:50px;
+}
+
+/* WhatsApp Button */
+
+.whatsapp-btn{
+    width:60px;
+    height:60px;
+
+    right:15px;
+    bottom:20px;
+
+    font-size:30px;
+}
+
+}
+
+
+
+.career-typing{
+    height:90px;
+    margin-bottom:20px;
+}
+
+.career-typing span{
+    position:relative;
+
+    font-size:4rem;
+    font-weight:900;
+
+    color:#fff;
+}
+
+.career-typing span::before{
+    content:"Engineering";
+    animation:careerWords 3s infinite;
+}
+
+.career-typing span::after{
+    content:"";
+    position:absolute;
+
+    right:-12px;
+    top:5px;
+
+    width:4px;
+    height:90%;
+
+    background:#59cde9;
+
+    animation:blink .8s infinite;
+}
+
+.hero-subtitle{
+    
+
+    margin:0 auto 35px;
+
+    font-size:1.25rem;
+    line-height:1.8;
+}
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn-get-started{
+    background:#59cde9;
+    color:#0a2a88;
+
+    font-weight:700;
+
+    padding:15px 35px;
+
+    border-radius:50px;
+
+    transition:.4s;
+}
+
+.btn-get-started:hover{
+    transform:translateY(-4px);
+    background-color:#0a2a88 ;
+    color: #fff;
+}
+
+.btn-explore{
+  background:#59cde9;
+    color:#0a2a88;
+  font-weight:700;
+    border:2px solid white;
+
+    padding:15px 35px;
+
+    border-radius:50px;
+
+    transition:.4s;
+}
+
+.btn-explore:hover{
+   transform:translateY(-4px);
+    background-color:#0a2a88 ;
+    color: #fff;
+}
+
+@keyframes careerWords{
+
+    0%,16%{
+        content:"Engineering";
+    }
+
+    17%,32%{
+        content:"Medical";
+    }
+
+    33%,48%{
+        content:"Law";
+    }
+
+    49%,64%{
+        content:"Management";
+    }
+
+    65%,80%{
+        content:"Data Science";
+    }
+
+    81%,100%{
+        content:"Government Jobs";
+    }
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+
+@media(max-width:768px){
+
+    .hero-title{
+        font-size:2.5rem;
+    }
+
+    .career-typing span{
+        font-size:2.2rem;
+    }
+
+    .career-typing{
+        height:60px;
+    }
+
+    .hero-subtitle{
+        font-size:1rem;
+        padding:0 15px;
+    }
+}
